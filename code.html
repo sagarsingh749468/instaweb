@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Just One Question 💖</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-top: 80px;
+      font-size: 40px;
+    }
+
+    #message {
+      font-size: 22px;
+      margin: 20px;
+      color: #333;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 12px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yes {
+      background: #28a745;
+      color: white;
+    }
+
+    #no {
+      background: #dc3545;
+      color: white;
+      position: absolute;
+    }
+
+    .big-yes {
+      transform: scale(2);
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Will You Be Mine? 💖</h1>
+  <div id="message">Think carefully... 😏</div>
+
+  <button id="yes">Yes 😍</button>
+  <button id="no">No 😢</button>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const message = document.getElementById("message");
+
+    let noClicks = 0;
+
+   /* const messages = [
+      "Are you sure? 😢",
+      "Really sure? 😭",
+      "Think again... 🥺",
+      "I'll be very sad 💔",
+      "I'll cry... 😭😭",
+      "Last chance! 😤",
+      "You can't escape 😂"
+    ]; */
+    
+    const messages = [
+  "No? Are you sure about that? 🤨",
+  "Think again... this is a lifetime offer 😌",
+  "Error 404: Better option not found 💻❤️",
+  "You just broke my imaginary heart 💔",
+  "Even Google can't find someone better 🔍",
+  "Okay but… what if I say please? 🥺",
+  "I’ll delete this 'No' button… don’t test me 😤",
+  "You’re making this harder than exams 😩",
+  "Plot twist: you actually meant YES 😏",
+  "This is getting suspicious now 🤨",
+  "I can do this all day 😎",
+  "Are you clicking 'No' or playing games? 🎮",
+  "My heart has only one answer 💖",
+  "You’re legally required to click YES 😌",
+  "Even my future depends on this 😭",
+  "Don’t be shy… click YES 😁",
+  "You know you want to 😏",
+  "बस कर ना… YES दबा दे 😭❤️",
+  "Final warning: I’ll start singing next 🎤😂"
+];
+
+    noBtn.addEventListener("click", () => {
+      noClicks++;
+
+      // Change message
+      message.innerText = messages[noClicks % messages.length];
+
+      // Move button randomly
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      // Make YES button bigger
+      yesBtn.style.transform = `scale(${1 + noClicks * 0.3})`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <h1 style="margin-top:100px; font-size:50px;">
+          YAYYY!!! 💕🎉<br>
+          I Love You So Much 😍
+        </h1>
+      `;
+    });
+  </script>
+
+</body>
+</html>
